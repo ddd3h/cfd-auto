@@ -1,0 +1,10 @@
+<type>(<scope>): <subject>
+
+<body>
+- 背景/目的
+- 主要変更点
+- 影響/移行
+
+<footer>
+Issue: #<id>
+BREAKING CHANGE: <optional>

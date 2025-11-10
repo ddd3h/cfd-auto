@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.dist/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+
+# Envs
+.env
+.env.*
+
+# Data/Artifacts
+/data/
+logs/
+mlruns/
+.notebooks/
+
+# OS/IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Docker
+*.log
+
+# Node (for changelog cli optional)
+node_modules/

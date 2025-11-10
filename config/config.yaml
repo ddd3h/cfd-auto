@@ -1,0 +1,21 @@
+timezone: Asia/Tokyo
+bars: ["3min", "30min", "60min"]
+assets:
+  - symbol: JP225
+    broker: rakuten_cfd
+fees:
+  maker: 0.0
+  taker: 0.0
+spread_model:
+  type: variable
+  params: {bp: 2}
+slippage:
+  bps: 5
+risk:
+  per_trade_max_loss_pct: 0.5
+  daily_stop_pct: 2.0
+  max_drawdown_pct: 10.0
+halt_windows:
+  - name: NFP
+    start: "2025-12-05T22:20:00+09:00"
+    end:   "2025-12-05T22:50:00+09:00"

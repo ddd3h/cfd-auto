@@ -1,0 +1,59 @@
+version: "3.9"
+services:
+  app:
+    build:
+      context: .
+    image: cfd-autotrade:latest
+    container_name: cfd-app
+    env_file: .env
+    volumes:
+      - ./config:/app/config
+      - ./cfd-autotrade-data:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mlflow
+    command: ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+  mlflow:
+    image: cfd-autotrade:latest
+    container_name: cfd-mlflow
+    env_file: .env
+    working_dir: /app
+    volumes:
+      - ./cfd-autotrade-data:/data
+    ports:
+      - "5000:5000"
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:///mlflow.db", "--default-artifact-root", "/data/mlruns"]
+
+  prefect:
+    image: cfd-autotrade:latest
+    container_name: cfd-prefect
+    env_file: .env
+    working_dir: /app
+    ports:
+      - "4200:4200"
+    command: ["prefect", "orion", "start", "--host", "0.0.0.0", "--port", "4200"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: cfd-prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: cfd-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+
+volumes:
+  data:
+    driver: local
